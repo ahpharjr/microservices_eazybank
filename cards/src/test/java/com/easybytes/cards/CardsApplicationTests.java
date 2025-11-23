@@ -1,4 +1,4 @@
-package org.easybytes.cards;
+package com.easybytes.cards;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

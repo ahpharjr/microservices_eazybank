@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -49,7 +50,9 @@ public class LoansController {
             )
     })
     @PostMapping("/loans")
-    public ResponseEntity<ResponseDto> createLoan(@Valid @RequestParam String mobileNumber){
+    public ResponseEntity<ResponseDto> createLoan(@Valid @RequestParam
+                                                      @Pattern(regexp = "(^$|[0-9]{10})", message = "Mobile number must be 10 digits")
+                                                      String mobileNumber){
 
         iLoansService.createLoan(mobileNumber);
         return ResponseEntity
@@ -76,7 +79,9 @@ public class LoansController {
             )
     })
     @GetMapping("/loans")
-    public ResponseEntity<LoansDto> fetchLoansDetails(@Valid @RequestParam String mobileNumber){
+    public ResponseEntity<LoansDto> fetchLoansDetails(@Valid @RequestParam
+                                                          @Pattern(regexp = "(^$|[0-9]{10})", message = "Mobile number must be 10 digits")
+                                                          String mobileNumber){
         LoansDto loansDto = iLoansService.fetchLoan(mobileNumber);
         return ResponseEntity.status(HttpStatus.OK).body(loansDto);
     }
@@ -140,7 +145,9 @@ public class LoansController {
             )
     })
     @DeleteMapping("/loans")
-    public ResponseEntity<ResponseDto> deleteLoansDetails(@Valid @RequestParam String mobileNumber){
+    public ResponseEntity<ResponseDto> deleteLoansDetails(@Valid @RequestParam
+                                                              @Pattern(regexp = "(^$|[0-9]{10})", message = "Mobile number must be 10 digits")
+                                                              String mobileNumber){
         boolean isDeleted = iLoansService.deleteLoan(mobileNumber);
         if(isDeleted){
             return ResponseEntity
